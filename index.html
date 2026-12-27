@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DecodeLabs Project 1: Responsive Student Management Portal built with semantic HTML5, CSS3, and Vanilla JavaScript." />
+  <title>Student Management Portal | DecodeLabs Project 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Responsive Administration Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Portal Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div>
+            <p class="brand-title">EduPortal</p>
+            <p class="brand-sub">DecodeLabs &middot; Project 1</p>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <p class="nav-group-label">Administration</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+              <span class="nav-dot" aria-hidden="true"></span>
+              Dashboard
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="students">
+              <span class="nav-dot" aria-hidden="true"></span>
+              Student Directory
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="register">
+              <span class="nav-dot" aria-hidden="true"></span>
+              Register Student
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-outline btn-full" id="resetDemoBtn">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar drawer -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            &#9776;
+          </button>
+
+          <div class="global-search" role="search">
+            <label for="globalSearchInput" class="sr-only">Search students by name or register number</label>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Search student name or register no..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary btn-sm" id="quickAddBtn">+ Add Student</button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main id="main-content" class="main-content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-section" aria-labelledby="dashboardHeading">
+          <div class="hero-banner">
+            <div>
+              <h1 id="dashboardHeading">Student Administration Dashboard</h1>
+              <p class="hero-subtitle">Monitor enrollment, department distribution, and year-wise student records in real time.</p>
+            </div>
+            <button type="button" class="btn btn-banner" id="heroRegisterBtn">Register New Student</button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid" aria-label="Key Metrics">
+            <article class="kpi-card">
+              <p class="kpi-label">Total Students</p>
+              <p class="kpi-value" id="statTotalStudents">0</p>
+            </article>
+            <article class="kpi-card kpi-blue">
+              <p class="kpi-label">Departments</p>
+              <p class="kpi-value" id="statTotalDepts">0</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Final Year (4th Yr)</p>
+              <p class="kpi-value" id="statFinalYear">0</p>
+            </article>
+            <article class="kpi-card kpi-blue">
+              <p class="kpi-label">First Year (1st Yr)</p>
+              <p class="kpi-value" id="statFirstYear">0</p>
+            </article>
+          </div>
+
+          <!-- Department & Year-Wise Statistics -->
+          <div class="stats-layout">
+            <article class="card">
+              <div class="card-header">
+                <h2>Department Statistics</h2>
+                <span class="card-caption">Enrollment by branch</span>
+              </div>
+              <div class="stat-bars" id="deptStatsList"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2>Year-Wise Statistics</h2>
+                <span class="card-caption">Academic year distribution</span>
+              </div>
+              <div class="stat-bars" id="yearStatsList"></div>
+            </article>
+          </div>
+
+          <!-- Recently Added Students -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recently Added Students</h2>
+                <p class="card-caption">Latest student registrations in the portal</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="viewAllStudentsBtn">View All</button>
+            </div>
+            <div class="table-scroll" id="recentTableWrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Reg. No.</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Gender</th>
+                  </tr>
+                </thead>
+                <tbody id="recentStudentsBody"></tbody>
+              </table>
+            </div>
+            <p class="empty-msg hidden" id="recentEmptyMsg">No student records yet. Register a student to get started.</p>
+          </article>
+        </section>
+
+        <!-- VIEW 2: STUDENT DIRECTORY & MANAGEMENT -->
+        <section id="view-students" class="view-section hidden" aria-labelledby="studentsHeading">
+          <div class="section-top">
+            <div>
+              <h1 id="studentsHeading">Student Directory</h1>
+              <p class="count-text" id="directoryCount" aria-live="polite">Showing 0 students</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="directoryAddBtn">+ Register Student</button>
+          </div>
+
+          <div class="card filter-bar" role="search" aria-label="Search and filter students">
+            <div class="form-group">
+              <label for="dirSearchInput">Search Name / Reg. No.</label>
+              <input type="search" id="dirSearchInput" placeholder="e.g., Aarav or 2026CSE01" />
+            </div>
+            <div class="form-group">
+              <label for="filterDept">Department</label>
+              <select id="filterDept">
+                <option value="all">All Departments</option>
+                <option value="CSE">CSE</option>
+                <option value="IT">IT</option>
+                <option value="AI&amp;DS">AI&amp;DS</option>
+                <option value="ECE">ECE</option>
+                <option value="MECH">MECH</option>
+                <option value="CIVIL">CIVIL</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filterYear">Year</label>
+              <select id="filterYear">
+                <option value="all">All Years</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-outline" id="clearFiltersBtn">Reset</button>
+          </div>
+
+          <!-- Container-queried cards for mobile/tablet + clean table for larger screens -->
+          <div class="directory-container">
+            <div class="student-cards" id="studentCardsGrid"></div>
+          </div>
+
+          <div class="card table-card" id="studentTableCard">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Reg. No.</th>
+                    <th scope="col">Student Name</th>
+                    <th scope="col">Contact</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="empty-state hidden" id="directoryEmptyState">
+            <p>No students match your search or filter criteria.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="emptyResetBtn">Clear Filters</button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: STUDENT REGISTRATION FORM -->
+        <section id="view-register" class="view-section hidden" aria-labelledby="registerHeading">
+          <div class="section-top">
+            <div>
+              <h1 id="registerHeading">Student Registration</h1>
+              <p class="count-text">Fill in all required fields to enroll a new student.</p>
+            </div>
+          </div>
+
+          <article class="card form-panel">
+            <form id="registerForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="regName">Student Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="regName" required placeholder="e.g., Priya Nair" />
+                  <span class="field-error" id="errRegName" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="regNumber">Register Number <span aria-hidden="true">*</span></label>
+                  <input type="text" id="regNumber" required placeholder="e.g., 2026CSE001" />
+                  <span class="field-error" id="errRegNumber" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="regEmail">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="regEmail" required placeholder="e.g., priya@college.edu" />
+                  <span class="field-error" id="errRegEmail" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="regPhone">Phone Number <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="regPhone" required placeholder="e.g., 9876543210" />
+                  <span class="field-error" id="errRegPhone" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="regDept">Department <span aria-hidden="true">*</span></label>
+                  <select id="regDept" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="IT">IT</option>
+                    <option value="AI&amp;DS">AI&amp;DS</option>
+                    <option value="ECE">ECE</option>
+                    <option value="MECH">MECH</option>
+                    <option value="CIVIL">CIVIL</option>
+                  </select>
+                  <span class="field-error" id="errRegDept" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="regYear">Year <span aria-hidden="true">*</span></label>
+                  <select id="regYear" required>
+                    <option value="">Select Year</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                  </select>
+                  <span class="field-error" id="errRegYear" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="regGender">Gender <span aria-hidden="true">*</span></label>
+                  <select id="regGender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="errRegGender" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-outline" id="regResetBtn">Clear Form</button>
+                <button type="submit" class="btn btn-primary">Register Student</button>
+              </div>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <dialog class="modal" id="editModal" aria-labelledby="editModalTitle">
+    <form class="modal-form" id="editForm" novalidate>
+      <div class="modal-header">
+        <h2 id="editModalTitle">Edit Student Record</h2>
+        <button type="button" class="icon-close" id="closeEditModal" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editName">Student Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="editName" required />
+            <span class="field-error" id="errEditName" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editNumber">Register Number <span aria-hidden="true">*</span></label>
+            <input type="text" id="editNumber" required />
+            <span class="field-error" id="errEditNumber" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editEmail">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="editEmail" required />
+            <span class="field-error" id="errEditEmail" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editPhone">Phone Number <span aria-hidden="true">*</span></label>
+            <input type="tel" id="editPhone" required />
+            <span class="field-error" id="errEditPhone" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editDept">Department</label>
+            <select id="editDept">
+              <option value="CSE">CSE</option>
+              <option value="IT">IT</option>
+              <option value="AI&amp;DS">AI&amp;DS</option>
+              <option value="ECE">ECE</option>
+              <option value="MECH">MECH</option>
+              <option value="CIVIL">CIVIL</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editYear">Year</label>
+            <select id="editYear">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editGender">Gender</label>
+            <select id="editGender">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
