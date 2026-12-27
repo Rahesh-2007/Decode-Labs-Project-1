@@ -44,11 +44,13 @@ A responsive, framework-free **Student Management Portal** built with **HTML5**,
 ## 4. Project Folder Structure
 
 ```text
-Decode-week1/
-├── index.html      # Semantic HTML5 structure, views, forms, and edit modal
-├── style.css       # Mobile-first CSS3, Grid/Flexbox, Container Queries, and theme
-├── script.js       # CRUD logic, validation, search/filter, and localStorage
-└── README.md       # Project documentation
+Decode-Labs-Project-1/
+├── screenshots/            # Folder for portal screenshots
+│   └── README.md           # Instructions for adding screenshots
+├── index.html              # Semantic HTML5 structure, views, forms, and edit modal
+├── style.css               # Mobile-first CSS3, Grid/Flexbox, Container Queries, and theme
+├── script.js               # CRUD logic, validation, search/filter, and localStorage
+└── README.md               # Project documentation
 ```
 
 ---
@@ -57,8 +59,8 @@ Decode-week1/
 
 1. **Clone or download** this repository:
    ```bash
-   git clone <your-repository-url>
-   cd <repository-folder>
+   git clone https://github.com/Rahesh-2007/Decode-Labs-Project-1.git
+   cd Decode-Labs-Project-1
    ```
 2. **Run locally:**
    - Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, or Safari), **or**
@@ -87,15 +89,19 @@ No build tools, package managers, or backend servers are required.
 
 ## 8. Screenshots
 
-To add screenshots for your GitHub portfolio:
-1. Create a `screenshots/` folder in the project root.
-2. Open `index.html` in your browser and capture screenshots of the **Dashboard**, **Student Directory**, and **Registration Form** (on desktop and mobile views).
-3. Save them inside `screenshots/` (e.g., `dashboard.png`, `directory.png`, `mobile-view.png`) and uncomment the markdown links below:
+Add screenshots of the portal to the `screenshots/` folder using the filenames below:
+
+1. Open `index.html` in your browser.
+2. Capture screenshots for:
+   - **Dashboard:** Save as `screenshots/dashboard.png`
+   - **Student Directory:** Save as `screenshots/student-directory.png`
+   - **Student Registration Form:** Save as `screenshots/registration.png`
+3. Once saved, uncomment the image tags below in `README.md` to display them on GitHub:
 
 ```markdown
 ![Dashboard View](screenshots/dashboard.png)
-![Student Directory](screenshots/directory.png)
-![Mobile Responsive View](screenshots/mobile-view.png)
+![Student Directory View](screenshots/student-directory.png)
+![Student Registration Form](screenshots/registration.png)
 ```
 
 ---
